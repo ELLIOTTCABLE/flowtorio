@@ -3,6 +3,7 @@ experimental = true
 
 [tools]
 node = "24"
+"npm:factorio-test-cli" = { version = "3.9.0", allow_low_downloads = true }
 "npm:prettier" = "3"
 
 [tools."http:factorio"]
@@ -36,17 +37,14 @@ raw = true
 run = "zx scripts/build.ts"
 
 [tasks."build:factorio-test"]
-description = "Build the pinned `factorio-test` mod and its CLI"
+description = "Build the pinned `factorio-test` mod"
 sources = ["mise.toml"]
-outputs = [
-   ".build/FactorioTest/cli/cli.js",
-   ".build/FactorioTest/mod/_factorio-test.lua",
-]
+outputs = [".build/FactorioTest/mod/_factorio-test.lua"]
 raw = true
 run = [
    "mise bootstrap repos update --yes .build/FactorioTest",
    "npm --prefix .build/FactorioTest clean-install",
-   "npm --prefix .build/FactorioTest run build --workspace mod --workspace cli",
+   "npm --prefix .build/FactorioTest run build --workspace mod",
 ]
 
 [tasks.test]

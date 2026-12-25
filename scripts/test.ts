@@ -18,8 +18,8 @@ for (const mod of await glob('*', {cwd: 'mods', onlyDirectories: true})) {
          throw new Error(`${luaModule} is not registered in src/${mod}/control/main.ts`)
    }
 
-   const run = ['.build/FactorioTest/cli/cli.js', 'run', '--mod-path', `mods/${mod}`]
-   const {stdout} = await $({verbose: true})`node ${run} ${argv._}`
+   const args = ['--mod-path', `mods/${mod}`, ...argv._]
+   const {stdout} = await $({verbose: true})`factorio-test run ${args}`
    ranAny ||= /[1-9]\d* passed/.test(stdout)
 }
 
