@@ -121,13 +121,19 @@ MIT text with _CodeGreen's name.
 | Job | Runner | Does |
 |---|---|---|
 | check | Linux | EmmyLua, StyLua |
-| test | Linux, stable and experimental | Four combinations from source, then from zips |
+| test | Linux, pinned Factorio | Four combinations from source, then from zips |
+| newest | Linux, scheduled | The same, on the current stable and experimental releases |
 | windows | Windows | Link, package, inspect the zip contents |
 
 - Windows CI cannot run the game: the free headless build is Linux-only [read: RedMew docs].
-- Stable and experimental are both 2.1.28 today; skip the second run when they match.
-- CI needs a Factorio username and token as secrets to download the `factorio-test` mod. Portal API keys do not work for
-  downloads [read]. Pull requests from forks won't get those secrets.
+- CI tests what CI builds: no mod-portal downloads and no Factorio credentials (author's decision, for security and
+  reproducibility). Pull requests from forks then work too.
+- FactorioTest comes in as a git submodule at a pinned commit, with its CLI and its mod both built from that commit. This
+  also stops the two drifting apart, and lets us point at our own fork while a fix is waiting upstream. [ran] A source
+  build works on macOS and is what every result here used. Its cost is FactorioTest's TypeScript toolchain in CI.
+- Pin the Factorio headless version and verify the archive's SHA-256. The scheduled job is what notices new releases, so
+  one can't break an unrelated commit. Stable and experimental are both 2.1.28 today; run once when they match.
+- A future third-party mod dependency would need the same treatment: built or vendored, not downloaded.
 - Until there is a third-party mod dependency, run with `--no-frozen-lockfile` (see 6.2).
 
 ## 6. FactorioTest: gaps worth contributing
