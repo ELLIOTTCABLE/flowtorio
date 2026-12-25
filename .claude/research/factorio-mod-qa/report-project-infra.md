@@ -155,10 +155,24 @@ Items 1 to 3 look small. Open an issue before any pull request: the project is e
 |---|---|---|
 | macOS | [ran] | Supported [read] |
 | Windows, native Node | Supported [read] | Supported [read] |
-| WSL, Linux headless | ~SUSPECT works like CI | No |
-| WSL driving `factorio.exe` | Unsupported by FactorioTest | - |
+| WSL shell, Windows Node and game | ~SUSPECT works; see below | ~SUSPECT works |
+| WSL, Linux Node and headless game | ~SUSPECT works like CI | No |
 
-Use a separate clone inside WSL. Links and `node_modules` are platform-specific, so one checkout can't serve both.
+### Launching from a WSL shell
+
+The author's habitual setup on Windows is a WSL zsh prompt beside native VS Code and native Factorio. It must stay
+possible.
+
+- Linux Node can't drive `factorio.exe` through FactorioTest: it passes its own paths straight to the game [read], and
+  those would be Linux paths.
+- So cross over one step earlier. Under WSL, our scripts re-run themselves with Windows `node.exe`; from there it is an
+  ordinary native Windows run, with Windows paths, junctions and `node_modules`. No `wslpath` translation of individual
+  arguments, unlike compaktcircuit's `run-tests.sh`.
+- This needs the checkout on a Windows drive, which native VS Code and Factorio want anyway, and Node installed on
+  Windows. One checkout then serves both shells.
+- Constraints to keep: our scripts are Node, not shell; they take no absolute paths from the calling shell; and
+  dependencies are installed by Windows Node.
+- Environment variables don't cross by default; any we rely on must be listed in `WSLENV`.
 
 ## 8. Not verified
 
