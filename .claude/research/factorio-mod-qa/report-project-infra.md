@@ -8,7 +8,8 @@ EmmyLua 0.25.1. Follows `turn01-2026-12-24-notes.md`. The choice of Lua or TypeS
 - Sections 1 and 2: no links, no FMTK `extra`. TSTL compiles `shared/` into each mod's own folder.
 - Section 3: no separate test mod. Tests compile into the mod they test, and FMTK's `ignore` leaves them out of the zip.
 - Section 4: belt-visualizer is a reference, not an import.
-- Section 5: TypeScript replaces EmmyLua and StyLua.
+- Section 5: TypeScript replaces EmmyLua and StyLua. And no submodule: this repo uses SHA-256 object IDs, and Git can't
+  record a SHA-1 repo such as FactorioTest as a submodule of one. `[bootstrap.repos]` in `mise.toml` pins it instead.
 
 FactorioTest's gaps, the CI rules and the platform notes still stand.
 
