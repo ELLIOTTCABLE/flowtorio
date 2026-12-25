@@ -1,0 +1,45 @@
+[tools]
+node = "24"
+"npm:prettier" = "3"
+
+[env]
+_.path = ["node_modules/.bin"]
+
+# On Windows, mise runs tasks through `cmd`: keep shell syntax out of them, and use arrays to
+# sequence. From WSL, `mise.exe run test` runs them against the native Windows game.
+
+[tasks.install]
+description = "Install npm dependencies, if the lockfile has changed"
+sources = ["package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+run = "npm clean-install"
+
+[tasks.build]
+description = "Compile every mod to Lua"
+depends = ["install"]
+raw = true
+run = "node scripts/build.ts"
+
+[tasks.test]
+description = "Run the tests inside Factorio; `mise run test -- 'some pattern'` to filter"
+depends = ["build"]
+raw = true
+run = "node scripts/test.ts"
+
+[tasks."test:install"]
+description = "Download the `factorio-test` mod, using your own Factorio login"
+depends = ["install"]
+raw = true
+run = "factorio-test mods install"
+
+[tasks.lint]
+description = "Check formatting, types, and lints"
+depends = ["install"]
+raw = true
+run = ["prettier --check .", "tsc -p scripts", "eslint --max-warnings 0 ."]
+
+[tasks.fix]
+description = "Apply every automatic formatting and lint fix"
+depends = ["install"]
+raw = true
+run = ["eslint --fix .", "prettier --write ."]

@@ -1,0 +1,10 @@
+node_modules/
+.build/
+
+# TypeScriptToLua output, compiled into each mod's folder
+/mods/*/lualib_bundle.lua
+/mods/*/shared/
+/mods/lil-signs/lil-signs/
+
+# `fmtk package` output
+/mods/*/*.zip
