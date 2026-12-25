@@ -1,35 +1,16 @@
-import {spawnSync} from 'node:child_process'
-import {readdirSync, rmSync} from 'node:fs'
-import {basename, dirname, join, sep} from 'node:path'
+import {$, fs, glob, usePowerShell} from 'zx'
 
-const root = dirname(import.meta.dirname)
-const tstl = join(root, 'node_modules/typescript-to-lua/dist/tstl.js')
-
-const stages = readdirSync(join(root, 'src'), {encoding: 'utf8', recursive: true})
-   .filter(path => basename(path) === 'tsconfig.json')
-   .map(path => dirname(path))
-const mods = new Set(stages.map(stage => stage.split(sep, 1).join()))
+if (process.platform === 'win32') usePowerShell()
 
 // TSTL never deletes stale output, which `require()` would still find
-for (const mod of mods)
-   for (const output of [mod, 'shared'])
-      rmSync(join(root, 'mods', mod, output), {force: true, recursive: true})
+for (const mod of await glob('*', {cwd: 'mods', onlyDirectories: true})) {
+   await fs.remove(`mods/${mod}/${mod}`)
+   await fs.remove(`mods/${mod}/shared`)
+}
 
-for (const stage of stages) {
-   const {status, stdout} = spawnSync(
-      process.execPath,
-      [tstl, '-p', join('src', stage)],
-      {
-         cwd: root,
-         encoding: 'utf8',
-         stdio: ['ignore', 'pipe', 'inherit'],
-      },
-   )
-   process.stdout.write(stdout)
+for (const project of await glob('src/**/tsconfig.json')) {
+   const {stdout} = await $({verbose: true})`tstl -p ${project}`
 
    // TSTL exits 0 on its own warnings, e.g. for relying on `0` being falsy
-   if (status !== 0 || stdout.includes('warning TSTL')) {
-      console.error(`FAIL: ${stage} did not build cleanly`)
-      process.exit(1)
-   }
+   if (stdout.includes('warning TSTL')) throw new Error(`${project} built with warnings`)
 }
