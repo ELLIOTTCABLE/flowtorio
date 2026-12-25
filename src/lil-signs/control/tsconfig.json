@@ -1,0 +1,8 @@
+{
+   "extends": "../../tsconfig.base.json",
+   "compilerOptions": {
+      "outDir": "../../../mods/lil-signs",
+      "types": ["typed-factorio/runtime", "factorio-test"]
+   },
+   "include": ["."]
+}
