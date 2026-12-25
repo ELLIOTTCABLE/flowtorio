@@ -43,8 +43,12 @@ function countPassed(): number {
    return fail(`${resultsFile} has no count of passed tests`)
 }
 
+const mods = readdirSync(join(root, 'mods'), {withFileTypes: true})
+   .filter(entry => entry.isDirectory())
+   .map(entry => entry.name)
+
 let passed = 0
-for (const mod of readdirSync(join(root, 'mods'))) {
+for (const mod of mods) {
    assertEveryTestIsRegistered(mod)
 
    rmSync(resultsFile, {force: true})
