@@ -1,6 +1,13 @@
 # TypeScript or Lua for the mods
 
-2026-12-24. Status: evidence and a recommendation; the author has not decided.
+2026-12-24. **Decided: TypeScript, through TSTL.** The author chose this against the recommendation below, because:
+
+1. Expressive types are a design tool, not only a correctness one: they make code document its own intent.
+2. TSTL is alive enough that somebody is likely to solve TypeScript 7 support, if not today.
+3. Not evolving belt-visualizer's code is an advantage. Our needs differ enough that it serves better as a reference, and
+   building from scratch lets us use current best practice.
+
+The rest of this file is the evidence and the recommendation as they stood before that decision.
 
 Compared: TypeScript through TypeScriptToLua (TSTL) 1.37.6 with typed-factorio 4.9.0, against plain Lua with EmmyLua
 annotations checked by `emmylua_check` 0.25.1. Markers: **[ran]** measured here; **[read]** from the repos, npm or
