@@ -24,8 +24,10 @@ flowtorio/
 ```
 
 - `mods/` with one folder per mod matches Cybersyn 2 [read].
-- `.build` and `node_modules` are already in your Syncthing ignore list [read]. `mods/*/shared` is not: links and
-  synced checkouts are likely to fight (~SUSPECT), so it should be added there.
+- The checkout is synced between machines, `.git` included, and occasional conflicts are acceptable (author's decision).
+  So no new Syncthing ignores: `scripts/link` must instead be safe to re-run and repair a missing, stale or
+  wrong-platform link, and every test and package command runs it first. `.build` and `node_modules` are already ignored
+  there [read].
 
 ## 2. Sharing code between two standalone mods
 
