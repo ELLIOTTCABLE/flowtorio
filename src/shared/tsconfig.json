@@ -1,0 +1,8 @@
+{
+   "extends": "../tsconfig.base.json",
+   "compilerOptions": {
+      "noEmit": true,
+      "types": ["typed-factorio/runtime", "factorio-test"]
+   },
+   "include": ["."]
+}
