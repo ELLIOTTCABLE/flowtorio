@@ -4,5 +4,6 @@ node_modules/
 # compiled from src/
 /mods/*/lualib_bundle.lua
 /mods/*/shared/
+/mods/flowtorio/flowtorio/
 /mods/lil-signs/lil-signs/
 /mods/*/*.zip

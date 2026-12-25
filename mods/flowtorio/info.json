@@ -1,0 +1,11 @@
+{
+   "name": "flowtorio",
+   "version": "0.0.1",
+   "title": "Flowtorio",
+   "author": "ELLIOTTCABLE",
+   "factorio_version": "2.1",
+   "dependencies": ["base >= 2.1"],
+   "package": {
+      "ignore": ["**/*_test.lua"]
+   }
+}
