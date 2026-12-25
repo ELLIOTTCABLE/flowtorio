@@ -20,10 +20,10 @@ function assertEveryTestIsRegistered(mod: string) {
    })) {
       if (!path.endsWith('.test.ts')) continue
 
-      // TSTL compiles `foo.test.ts` to `foo_test.lua`
-      const module = [mod, ...path.replace(/\.test\.ts$/, '_test').split(sep)].join('.')
-      if (!main.includes(`'${module}'`))
-         fail(`${module} is not registered in src/${mod}/control/main.ts`)
+      const luaPath = path.replace(/\.test\.ts$/, '_test')
+      const luaModule = [mod, ...luaPath.split(sep)].join('.')
+      if (!main.includes(`'${luaModule}'`))
+         fail(`${luaModule} is not registered in src/${mod}/control/main.ts`)
    }
 }
 
@@ -58,5 +58,5 @@ for (const mod of readdirSync(join(root, 'mods'))) {
    passed += countPassed()
 }
 
-// FactorioTest exits 0 when a filter matches nothing
+// not implied by the exit status: FactorioTest exits 0 if a filter matches nothing
 if (passed === 0) fail('no tests ran')

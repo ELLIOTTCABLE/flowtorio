@@ -5,8 +5,7 @@ node = "24"
 [env]
 _.path = ["node_modules/.bin"]
 
-# On Windows, mise runs tasks through `cmd`: keep shell syntax out of them, and use arrays to
-# sequence. From WSL, `mise.exe run test` runs them against the native Windows game.
+# no shell syntax in tasks: `cmd` runs them on Windows. (from WSL: `mise.exe run test`)
 
 [tasks.install]
 description = "Install npm dependencies, if the lockfile has changed"

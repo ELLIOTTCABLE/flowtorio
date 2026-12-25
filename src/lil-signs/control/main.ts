@@ -1,4 +1,4 @@
-// An `import` would run unconditionally, and fail for every player without `factorio-test`
+// not an `import`: that would crash for players without `factorio-test`
 declare function require(
    path: '__factorio-test__/init',
 ): typeof import('__factorio-test__/init')
