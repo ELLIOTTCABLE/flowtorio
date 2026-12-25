@@ -49,6 +49,8 @@ Today labels are constant combinators or display panels. The product addresses f
 
 ## 2. Product shape: two mods, one repo
 
+<!-- superseded: the visualizer is `flowtorio`, written from scratch in TypeScript; belt-visualizer is a reference, not a fork base (so §10's "for the fork" is only a cheat-sheet). The signs mod is `lil-signs`, and is pluggable: `flowtorio` reads flow-data from any in-world entity through a generic interface, and only the sign-rendering code is specific to our signs. -->
+
 | | Signs mod | Visualizer |
 |---|---|---|
 | What it is | Placeable, collisionless sign entities, one per kind of claim | A fork of belt-visualizer (MIT) |
@@ -682,6 +684,7 @@ Still to test or survey:
 1. Signs mod, standalone: the description sign; graphics, free placement, per-lane facing and selection box, duplicate handling, script rendering, text.
 2. Layout as a pure, separately tested function.
 3. Fork belt-visualizer: remove hover mode, separate traversal from drawing, keep its one graph for built entities and ghosts.
+   <!-- superseded: no fork. Build `flowtorio`'s traversal from scratch, separate from drawing, with one graph for built entities and ghosts. -->
 4. Statements, carriers and lane values: what may be present, its origins, and the open flag, through plain and filter splitters and side-loads.
 5. Base-game label reading: inline, adjacent pairs, ambiguity rejection.
 6. Visualizer takes over sign rendering; signposts; side-panel report with sources.
