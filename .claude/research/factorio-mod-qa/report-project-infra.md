@@ -3,6 +3,15 @@
 2026-12-24. Factorio 2.1.28, FactorioTest CLI 3.9.0 with its mod built from source (3.2.1), FMTK 2.0.10,
 EmmyLua 0.25.1. Follows `turn01-2026-12-24-notes.md`. The choice of Lua or TypeScript is out of scope.
 
+**Partly superseded** by the choice of TypeScript (see `typescript-vs-lua.md`), tried in a second throwaway repo:
+
+- Sections 1 and 2: no links, no FMTK `extra`. TSTL compiles `shared/` into each mod's own folder.
+- Section 3: no separate test mod. Tests compile into the mod they test, and FMTK's `ignore` leaves them out of the zip.
+- Section 4: belt-visualizer is a reference, not an import.
+- Section 5: TypeScript replaces EmmyLua and StyLua.
+
+FactorioTest's gaps, the CI rules and the platform notes still stand.
+
 Markers: **[ran]** I executed it on macOS in a throwaway monorepo; **[read]** read in source or docs;
 **~SUSPECT** / **-GUESS** inferred.
 
